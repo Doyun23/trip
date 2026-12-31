@@ -666,6 +666,52 @@
     "label": "비짓재팬 (일본 디지털청)",
     "url": "https://services.digital.go.jp/en/visit-japan-web/"
    }
+  ],
+  "nearby": [
+   {
+    "id": "cv1",
+    "kind": "conveni",
+    "name": "세븐일레븐 하카타 나라야점",
+    "ja": "セブン-イレブン 博多奈良屋店",
+    "lat": 33.597951,
+    "lng": 130.404915,
+    "hours": "24시간",
+    "walk": "숙소에서 걸어서 1분 (74m)",
+    "url": "https://www.google.com/maps/search/?api=1&query=33.597951,130.404915&query_place_id=ChIJyaX0Y-yRQTUROXnwqfx9J-4"
+   },
+   {
+    "id": "cv2",
+    "kind": "conveni",
+    "name": "로손 후쿠오카 시모카와바타마치점",
+    "ja": "ローソン 福岡下川端町店",
+    "lat": 33.5969823,
+    "lng": 130.4061606,
+    "hours": "24시간",
+    "walk": "숙소에서 걸어서 2분 (140m)",
+    "url": "https://www.google.com/maps/search/?api=1&query=33.5969823,130.4061606&query_place_id=ChIJf8Y3eeuRQTURVMefZBcq7fc"
+   },
+   {
+    "id": "cv3",
+    "kind": "conveni",
+    "name": "로손 하카타 코몬도마치점",
+    "ja": "ローソン 博多古門戸町店",
+    "lat": 33.5974195,
+    "lng": 130.4039703,
+    "hours": "24시간",
+    "walk": "숙소에서 걸어서 3분 (240m)",
+    "url": "https://www.google.com/maps/search/?api=1&query=33.5974195,130.4039703&query_place_id=ChIJtaU38OyRQTURlOCtLOAxvHo"
+   },
+   {
+    "id": "cv4",
+    "kind": "conveni",
+    "name": "패밀리마트 하카타 코몬도마치점",
+    "ja": "ファミリーマート 博多古門戸町店",
+    "lat": 33.599576,
+    "lng": 130.4035192,
+    "hours": "24시간",
+    "walk": "숙소에서 걸어서 4분 (300m)",
+    "url": "https://www.google.com/maps/search/?api=1&query=33.599576,130.4035192&query_place_id=ChIJrcrIYeuRQTUR-ptZc0KBwKw"
+   }
   ]
  }
 }
