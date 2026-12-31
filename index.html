@@ -351,10 +351,10 @@ class GMap{
     const ov=this.ov=new G.OverlayView();ov.onAdd=function(){if(me.pins)this.getPanes().overlayMouseTarget.append(me.pins)};ov.draw=()=>{if(this.ov===ov)this.moved()};ov.onRemove=()=>{};ov.setMap(m);
     m.addListener("bounds_changed",()=>{if(this.g===m)this.moved()});m.addListener("idle",()=>{if(this.g===m&&!this.raf)this.fire("moveend")});
     // 구글 로고와 약관 줄이 일정 창에 가리지 않게 표시해 둠 (자리는 web.css의 .lift)
-    if(this.mo)this.mo.disconnect();const mark=()=>[['a[href*="maps.google.com"]',"lift lg"],[".gm-style-cc","lift"]].forEach(([q,c])=>d.querySelectorAll(q).forEach(e=>{while(e.parentElement&&e.parentElement!==d&&e.parentElement.clientHeight<this.box.clientHeight*.9)e=e.parentElement;if(e.parentElement!==d&&!e.classList.contains("lift")&&e.clientHeight<80)e.classList.add(...c.split(" "))}));
+    if(this.mo)this.mo.disconnect();const mark=()=>[['a[href*="maps.google.com"]',"lift lg"],[".gm-style-cc","lift"]].forEach(([q,c])=>d.querySelectorAll(q).forEach(e=>{while(e!==d&&getComputedStyle(e).position!=="absolute")e=e.parentElement;if(e!==d&&!e.classList.contains("lift")&&e.clientHeight<80)e.classList.add(...c.split(" "))}));
     this.mo=new MutationObserver(()=>{clearTimeout(this.mt);this.mt=setTimeout(mark,60)});this.mo.observe(d,{childList:true,subtree:true});
     G.event.addListenerOnce(m,"tilesloaded",()=>{if(old)old.remove();this.fire("load")});if(this.data)this.draw(this.data)}
-  mount(pins){this.pins=pins;if(!pins._g){pins._g=1;google.maps.OverlayView.preventMapHitsFrom(pins)}const p=this.ov.getPanes&&this.ov.getPanes();if(p)p.overlayMouseTarget.append(pins)}
+  mount(pins){this.pins=pins;pins.style.colorScheme=this.theme;if(!pins._g){pins._g=1;google.maps.OverlayView.preventMapHitsFrom(pins)}const p=this.ov.getPanes&&this.ov.getPanes();if(p)p.overlayMouseTarget.append(pins)}
   on(k,f){(this.H[k]=this.H[k]||[]).push(f)}fire(k){(this.H[k]||[]).forEach(f=>f())}
   moved(){const c=this.g.getCenter();if(!c)return;this.c={lng:c.lng(),lat:c.lat()};this.z=this.g.getZoom()-1;this.root();this.fire("move")}
   // 핀 묶음은 구글 지도 층 안에 있어서 끌 때 지도와 한 몸으로 움직임. 왼쪽 위 모서리만 맞춰 둠
