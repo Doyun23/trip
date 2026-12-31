@@ -392,7 +392,7 @@ class GMap{
       if(last&&e.pointerId===last.id&&!last.up){const [x,y]=xy(e);if(Math.hypot(last.x-x,last.y-y)>10)last=null}});
     const up=e=>{n.delete(e.pointerId);if(d&&e.pointerId===d.id){const q=d;d=null;end=performance.now();eat(e);if(e.type==="pointercancel"||q.mv){this.fire("moveend");return}
         const c=this.around(q,q.z+1);this.easeTo({center:c,zoom:Math.min(20,q.z+1),duration:300,easing:t=>1-(1-t)**3});return}
-      if(last&&e.pointerId===last.id){if(performance.now()-last.t>300)last=null;else{last.up=true;last.t=performance.now()}}};
+      if(last&&e.pointerId===last.id){if(performance.now()-last.t>300)last=null;else{last.up=true;last.t=performance.now();if(!(e.target.closest&&e.target.closest("a,button")))this.fire("tap")}}};
     on("pointerup",up);on("pointercancel",up);
     // 두 번째 터치는 구글 지도에 넘기지 않음
     for(const k of ["touchstart","touchmove","touchend","mousedown","mousemove","mouseup","click"])on(k,e=>{if((d||performance.now()-end<300)&&!skip(e))eat(e)});
@@ -405,7 +405,7 @@ class GMap{
     const m=this.g=new G.Map(d,{center:{lat:this.c.lat,lng:this.c.lng},zoom:this.z+1,minZoom:5,maxZoom:21,disableDefaultUI:true,gestureHandling:"greedy",isFractionalZoomEnabled:true,keyboardShortcuts:false,clickableIcons:true,colorScheme:theme==="dark"?"DARK":"LIGHT",backgroundColor:theme==="dark"?"#0b0d10":"#d5dae1"});
     if(this.ov)this.ov.setMap(null);
     const ov=this.ov=new G.OverlayView();ov.onAdd=function(){if(me.pins)this.getPanes().overlayMouseTarget.append(me.pins)};ov.draw=()=>{if(this.ov===ov)this.moved()};ov.onRemove=()=>{};ov.setMap(m);
-    m.addListener("bounds_changed",()=>{if(this.g===m)this.moved()});m.addListener("click",e=>{if(this.g===m&&!(e&&e.placeId))this.fire("tap")});m.addListener("idle",()=>{if(this.g===m&&!this.raf)this.fire("moveend")});
+    m.addListener("bounds_changed",()=>{if(this.g===m)this.moved()});m.addListener("click",e=>{if(this.g===m&&e&&e.placeId)this.fire("poi")});m.addListener("idle",()=>{if(this.g===m&&!this.raf)this.fire("moveend")});
     // 구글 로고와 약관 줄이 일정 창에 가리지 않게 표시해 둠 (자리는 web.css의 .lift)
     if(this.mo)this.mo.disconnect();const mark=()=>[['a[href*="maps.google.com"]',"lift lg"],[".gm-style-cc","lift"]].forEach(([q,c])=>d.querySelectorAll(q).forEach(e=>{while(e!==d&&getComputedStyle(e).position!=="absolute")e=e.parentElement;if(e!==d&&!e.classList.contains("lift")&&e.clientHeight<80)e.classList.add(...c.split(" "))}));
     this.mo=new MutationObserver(()=>{clearTimeout(this.mt);this.mt=setTimeout(mark,60)});this.mo.observe(d,{childList:true,subtree:true});
@@ -758,7 +758,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],cv:
       const m=this.m=new GMap($("map"),this.theme(),{center:[130.4085,33.5945],zoom:13.6}),cc=$("map");m.mount($("pins"));
       cc.addEventListener("pointerdown",()=>{this.hand++;this.held=true;clearTimeout(this.bt);m.stop()},true);for(const k of ["pointerup","pointercancel"])addEventListener(k,()=>{if(!this.held)return;this.held=false;if(this.late){this.late=false;this.pins()}},true);
       cc.addEventListener("wheel",()=>{this.hand++;m.stop()},{capture:true,passive:true});
-      m.on("load",()=>{$("mmsg").textContent="";cc.classList.add("on")});m.on("tap",()=>this.blank());
+      m.on("load",()=>{$("mmsg").textContent="";cc.classList.add("on")});m.on("tap",()=>this.blank());m.on("poi",()=>clearTimeout(this.bt));
       let last=0;const safe=f=>{try{f()}catch(e){console.warn("pins",e)}};m.on("move",()=>safe(()=>{this.place();const n=performance.now();if(n-last>140){last=n;this.layout(true)}}));m.on("moveend",()=>safe(()=>this.layout()));document.fonts.addEventListener?.("loadingdone",()=>{this.groups.forEach(o=>o._h="");safe(()=>this.layout())});
       this.ok=true;this.dayKey="";this.update();
       const th=()=>{const t=this.theme();if(this.G&&t!==this.th){this.th=t;m.stop();m.make(t);m.mount($("pins"))}};this.th=this.theme();
