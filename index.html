@@ -425,6 +425,7 @@ const KNOWN=[
  ["고쿠라역",33.88685,130.88251,["JR 고쿠라역","小倉駅"]],
  ["고쿠라역 버스센터",33.88603,130.88245,["小倉駅バスセンター"]],
  ["고쿠라역 신칸센구치",33.88729,130.88322,["小倉駅新幹線口"]],
+ ["하카타 카레빵 연구소 비에라 고쿠라점",33.88750,130.88193,["3& ・博多カレーパン研究所 VIERRA小倉店"]],
  ["하카타역",33.59004,130.42036,["JR 하카타역","博多駅"]],
  ["나카스카와바타역",33.59473,130.40641,["中洲川端駅"]],
  ["텐진역",33.59126,130.39863,["天神駅"]],
@@ -698,7 +699,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],day
     const arc=(p,q)=>{const o=[],dx=q.lo-p.lo,dy=q.la-p.la;for(let i=0;i<=40;i++){const t=i/40,k=4*t*(1-t)*.09;o.push([p.lo+dx*t-dy*k,p.la+dy*t+dx*k])}return o};
     L.forEach(x=>{if(isMove(x)){mv.push(x);return}const g=geo(x.place);if(!g)return;
       if(a&&km(a,g)>.05){const t=mv.map(y=>y.title||"").join(" ");let c=null,k="dash";
-        if(mv.some(isAir)){c=arc(a,g);k="air"}else if(/신칸센/.test(t)&&(c=cut(this.lines.shinkansen,a,g)))k="rail";else if(/공항선/.test(t)&&(c=cut(this.lines.kuko,a,g)))k="rail";
+        if(mv.some(isAir)){c=arc(a,g);k="air"}else if(/신칸센/.test(t)&&(c=cut(this.lines.shinkansen,a,g)))k="rail";else if(/소닉|가고시마 본선/.test(t)&&(c=cut(this.lines.kagoshima,a,g)))k="rail";else if(/공항선/.test(t)&&(c=cut(this.lines.kuko,a,g)))k="rail";
         F.push({type:"Feature",properties:{k},geometry:{type:"LineString",coordinates:c||[[a.lo,a.la],[g.lo,g.la]]}})}
       a=g;mv=[]});
     return {type:"FeatureCollection",features:F}},
