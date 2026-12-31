@@ -616,7 +616,7 @@ const Sheet={st:"half",base:"half",from:"half",auto:false,y:null,raf:0,wide:()=>
 let lowBack=false; // 접어 둔 채 핀을 눌렀으면, 자세히를 닫을 때 다시 접음
 {const h=$("head");let d=null;
  h.addEventListener("pointerdown",e=>{if(Sheet.wide()||e.button>0||d)return;cancelAnimationFrame(Sheet.raf);d={id:e.pointerId,y:e.clientY,from:Sheet.y,on:false,p:[[performance.now(),e.clientY]]}});
- h.addEventListener("pointermove",e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y;if(!d.on){if(Math.abs(dy)<6)return;d.on=true;d.y=e.clientY;try{h.setPointerCapture(e.pointerId)}catch(_){}$("sheet").classList.add("drag");$("sheet").classList.remove("low");lowBack=false;return}
+ addEventListener("pointermove",e=>{if(!d||e.pointerId!==d.id)return;const dy=e.clientY-d.y;if(!d.on){if(Math.abs(dy)<6)return;d.on=true;d.y=e.clientY;try{h.setPointerCapture(e.pointerId)}catch(_){}$("sheet").classList.add("drag");$("sheet").classList.remove("low");lowBack=false;return}
    d.p.push([performance.now(),e.clientY]);if(d.p.length>6)d.p.shift();Sheet.put(Math.max(0,Math.min(Sheet.low(),d.from+dy)))});
  const end=e=>{if(!d||e.pointerId!==d.id)return;const q=d;d=null;$("sheet").classList.remove("drag");
    if(!q.on){if(Sheet.y!==Sheet.rest(Sheet.st))Sheet.set(Sheet.st);return}
@@ -624,7 +624,7 @@ let lowBack=false; // 접어 둔 채 핀을 눌렀으면, 자세히를 닫을 �
    // 튕기면 그 방향으로 가장 가까운 자리 하나만, 천천히 놓으면 가까운 자리로
    const near=[...S].sort((a,b)=>Math.abs(Sheet.rest(a)-y)-Math.abs(Sheet.rest(b)-y))[0],to=v<-.3?[...S].reverse().find(s=>Sheet.rest(s)<=y)||"full":v>.3?S.find(s=>Sheet.rest(s)>=y)||"low":near;
    Sheet.set(to,v);h.dataset.j="1";setTimeout(()=>delete h.dataset.j,0)};
- h.addEventListener("pointerup",end);h.addEventListener("pointercancel",end);
+ addEventListener("pointerup",end);addEventListener("pointercancel",end);
  h.addEventListener("click",e=>{if(h.dataset.j){e.preventDefault();e.stopPropagation()}},true);
  h.addEventListener("click",e=>{const g=e.target.closest("#grab");if(Sheet.wide()||!g&&(Sheet.st!=="low"||e.target.closest("button")))return;lowBack=false;Sheet.set(Sheet.st==="half"?"full":"half")})}
 // 글자를 칠 때만 자판에 가리지 않게 잠깐 올렸다가 돌아옴
@@ -906,9 +906,9 @@ function goTab(k){setDay2(k===0?"prep":DAYS[k-1][0])}
 const setDay2=d=>{if(d!==day)setDay(d)};
 {const w=$("tabsW");
  w.addEventListener("pointerdown",e=>{if(e.button>0)return;drag={id:e.pointerId,x:e.clientX,on:false}});
- w.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.on){if(Math.abs(e.clientX-drag.x)<8)return;drag.on=true;try{w.setPointerCapture(e.pointerId)}catch(_){}w.classList.add("drag")}placeInd(e.clientX);goTab(near(e.clientX))});
+ addEventListener("pointermove",e=>{if(!drag||e.pointerId!==drag.id)return;if(!drag.on){if(Math.abs(e.clientX-drag.x)<8)return;drag.on=true;try{w.setPointerCapture(e.pointerId)}catch(_){}w.classList.add("drag")}placeInd(e.clientX);goTab(near(e.clientX))});
  const end=e=>{if(!drag||e.pointerId!==drag.id)return;const d=drag;drag=null;w.classList.remove("drag");if(d.on&&e.type==="pointerup"){goTab(near(e.clientX));w.dataset.j="1";setTimeout(()=>delete w.dataset.j,0)}requestAnimationFrame(()=>placeInd())};
- w.addEventListener("pointerup",end);w.addEventListener("pointercancel",end);
+ addEventListener("pointerup",end);addEventListener("pointercancel",end);
  w.addEventListener("click",e=>{if(w.dataset.j){e.preventDefault();e.stopPropagation()}},true);
  w.addEventListener("dragstart",e=>e.preventDefault())}
 addEventListener("hashchange",()=>{const d=hashDay();if(d&&d!==day)setDay(d)});
