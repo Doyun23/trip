@@ -77,7 +77,9 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .stop>.t.no{font-size:15px;font-weight:500;color:var(--sub);line-height:1.7}
 .stop>.r::after{content:"";position:absolute;left:3px;top:18px;width:11.5px;height:11.5px;border-radius:50%;background:var(--key)}
 .stop.nopin>.r::after{background:none;border:2px solid var(--rail)}
-.stop>.c{padding:9px 0 13px;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+.stop>.c>svg,.leg.ride>.c>svg:last-child,.mv>svg:last-child{width:18px;height:18px;color:var(--sub)}
+.leg.ride>.c>svg:last-child{margin-left:auto}
+.stop>.c{padding:9px 0 13px;display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;align-items:center}
 .stop h3{font-size:19px;font-weight:700;line-height:1.4;letter-spacing:-.03em}
 .stop p{font-size:14px;line-height:1.45;color:var(--sub);margin-top:1px}
 .stop .k{color:var(--keyt);font-weight:700}
@@ -114,7 +116,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stro
 .acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin:18px 0 0}.acts>:only-child{grid-column:1/-1}
 .btn{position:relative;transition:transform .22s var(--ease),opacity .2s;display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 18px;border-radius:14px;font-size:15px;font-weight:700;text-decoration:none;text-align:center;background:var(--gb)}
 .btn.key{background:var(--key);color:#fff}
-.btn:active{transform:scale(.965)}.tb,.ib,.pn button{transition:opacity .2s,transform .22s var(--ease)}.tb:active,.ib:active,.pn button:active{opacity:.55;transform:scale(.95)}
+.btn:active{transform:scale(.965)}.tb,.ib{transition:opacity .2s,transform .22s var(--ease)}.tb:active,.ib:active{opacity:.55;transform:scale(.95)}
 .sec{margin-top:24px}
 .sec>h3{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;color:var(--sub);min-height:24px}
 .sec>h3 .tb{min-height:44px;margin:-10px -8px;font-size:14px}
@@ -140,11 +142,13 @@ input[type=checkbox]:checked{background-color:var(--key);border-color:var(--key)
 .add input:first-child:not(:nth-last-child(2)){grid-column:1/-1}
 .add .btn{min-height:48px}
 .more{width:100%;margin-top:24px}
-.pn{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:28px;border-top:1px solid var(--line)}
-.pn button{padding:14px 0;min-height:64px}
-.pn .nx{text-align:right;grid-column:2}
-.pn small{display:block;font-size:13px;color:var(--sub)}
-.pn b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.info{margin:16px 0 0}.info div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.info div:last-child{border-bottom:0}.info dt{color:var(--sub)}.info dd{margin:0;font-weight:500;user-select:text;-webkit-user-select:text}
+.pic{margin:18px 0 0}.pic img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--gb)}
+.pic figcaption{margin-top:6px;font-size:12px;color:var(--sub)}
+.mv{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 0;border-bottom:1px solid var(--line)}
+li:last-child>.mv{border-bottom:0}.mv span{flex:1}.mv b{display:block;font-weight:600}.mv small{display:block;font-size:13px;color:var(--sub);line-height:1.4}
+.mv em{font-style:normal;font-size:13px;line-height:1.4;color:var(--sub);text-align:right;white-space:nowrap}.mv:active{opacity:.55}
 .dmsg{min-height:20px;margin-top:10px;font-size:14px;color:var(--keyt)}
 /* 지도 위 */
 .areas{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));z-index:7;display:flex;padding:4px;border-radius:16px}
@@ -187,6 +191,16 @@ input[type=checkbox]:checked{background-color:var(--key);border-color:var(--key)
 .tabs a b{font-size:17px;font-weight:600;letter-spacing:-.03em}
 .tabs a.w b{font-size:15px}
 .tabs a[aria-current]{color:var(--ink)}.tabs a[aria-current] b{font-weight:700}
+/* 자세히에서는 날짜 자리에 이전·다음. 두 칸 크기를 똑같이 고정 */
+.step{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.step button{display:flex;align-items:center;gap:6px;height:52px;padding:0 12px 0 6px;border-radius:16px;background:var(--gb);transition:background-color .15s;touch-action:manipulation}
+.step .next{flex-direction:row-reverse;text-align:right;padding:0 6px 0 12px}
+.step span{flex:1}.step svg{width:22px;height:22px;color:var(--keyt)}
+.step small{display:block;font-size:12px;line-height:1.3;color:var(--sub)}
+.step b{display:block;font-size:14px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step button:active{background:light-dark(rgba(120,120,128,.3),rgba(235,235,245,.28))}
+.step button:disabled{cursor:default;background:none}.step button:disabled *{color:var(--sub);font-weight:500}
+@media(hover:hover){.step button:not(:disabled):hover,.plan button.row:hover{background:light-dark(rgba(120,120,128,.2),rgba(235,235,245,.18))}.plan button.row:hover{box-shadow:0 0 0 6px light-dark(rgba(120,120,128,.2),rgba(235,235,245,.18))}}
 .dock .ind{top:0;height:100%;border-radius:16px}
 .tabs.drag .ind{transition:width .2s var(--ease)}
 .plus{position:relative;width:48px;height:48px;border-radius:16px;background:var(--key);color:#fff;display:flex;align-items:center;justify-content:center;flex:none;transition:transform .22s var(--ease)}.plus:active{transform:scale(.92)}
@@ -272,7 +286,7 @@ input[type=checkbox]:checked{background-color:var(--key);border-color:var(--key)
 <div class="zoom gl" id="zoom"><button type="button" id="zin" aria-label="확대"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button type="button" id="zout" aria-label="축소"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
 <a class="attr" id="attr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap, Overture Maps</a></section>
 <main class="sheet" id="sheet"><header class="head" id="head"><button type="button" class="grab" id="grab" aria-label="일정 전체 화면" aria-expanded="false"></button><div class="bar" id="bar"></div></header><div class="body" id="body"><div id="list"></div><div id="det" class="det" hidden></div></div></main>
-<nav class="dock gl" id="dock" aria-label="날짜"><div class="tabs" id="tabsW"><span class="ind" id="ind"></span><div id="tabs" style="display:contents"></div></div><button type="button" class="plus" id="plus" aria-label="추가" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></nav>
+<nav class="dock gl" id="dock" aria-label="날짜"><div class="tabs" id="tabsW"><span class="ind" id="ind"></span><div id="tabs" style="display:contents"></div></div><div class="step" id="step" hidden></div><button type="button" class="plus" id="plus" aria-label="추가" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></nav>
 </div>
 <input type="file" id="upPh" accept="image/*" multiple hidden><input type="file" id="upFi" accept="application/pdf,image/*" multiple hidden>
 <div id="ed" class="ov" role="dialog" aria-modal="true" aria-labelledby="edh"><form id="f" class="pan" data-k="stop" autocomplete="off">
@@ -401,7 +415,8 @@ const DAYS=[["2027-01-20","20","수"],["2027-01-21","21","목"],["2027-01-22","2
 const WD={수:"수요일",목:"목요일",금:"금요일",토:"토요일"};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const IC={plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',down:'<path d="M6 9l6 6 6-6"/>',back:'<path d="M15 6l-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+const PIC=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=960"; // 바깥용 페이지에서만 사진 주소를 만듦(클로드 페이지는 외부 사진이 막힘)
+const IC={next:'<path d="M9 6l6 6-6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',down:'<path d="M6 9l6 6 6-6"/>',back:'<path d="M15 6l-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
  walk:'<circle cx="13" cy="4.5" r="1.6"/><path d="M9 21l2.5-6 3 2.5V21M11.5 15l1-6 3 2.5 2.5.5M12.5 9L9 10.5 8 14"/>',bus:'<rect x="5" y="4" width="14" height="14" rx="2.5"/><path d="M5 12h14M8 18v2M16 18v2M8.5 15h.01M15.5 15h.01"/>',train:'<rect x="6" y="3.5" width="12" height="13.5" rx="3"/><path d="M6 11h12M9.5 14h.01M14.5 14h.01M9 17l-2 3.5M15 17l2 3.5"/>',air:'<path d="M10.5 13.5L3.5 11l1.5-1.5 6.5.5L16 5.5c1-1 2.7-1.2 3.2-.7s.3 2.200-.7 3.200L14 12.500l.5 6.500L13 20.500z"/>',etc:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 let noDb=false,items=[],trip={},tripExists=false,db=null,assets=null,canWrite=true,loaded=false;
@@ -451,7 +466,7 @@ const place1=x=>{const t=x.title||"";if(/숙소|체크인|체크아웃/.test(t))
 // 가게·숙소는 이름이 크게(h), 하는 일이 작게(n). 역·공항 도착과 출발은 제목 그대로
 const nameOf=x=>{const t=(x.title||"").trim(),pl=pName(x.place).replace(/^JR\s+/,"");if(!pl||isMove(x))return {h:t||"제목 없음",n:""};
   if(t&&nrm(t).includes(nrm(pl)))return {h:t,n:""};if(!t)return {h:pl,n:""};
-  return /(도착|출발)$/.test(t)||/각자/.test(pl)?{h:t,n:pl}:{h:pl,n:t}};
+  return /(도착|출발)$/.test(t)||/각자|(역|공항|정류장)$/.test(pl)?{h:t,n:pl}:{h:pl,n:t}};
 const headS=x=>{const o=nameOf(x);return o.h===(x.title||"").trim()?o.h:o.h.replace(/(\S\s.*\S|\S{2,})\s+\S+점$/,"$1")}; // 핀에는 지점 이름을 뺌
 const listOf=d=>items.filter(x=>x.day===d).sort(byOrd);
 function plan(d){
@@ -522,7 +537,7 @@ function planHTML(d){
     if(b.k==="trip"&&prev&&/출발|체크아웃/.test((prev.x||{}).title||""))end=s; // 출발 시각은 곧 이동 시작
     if(s!=null&&end!=null&&s-end>=60)h+=`<li><div class="row wait">${tcell("")}<div class="c"><span>${gapLabel(prev,b)} ${fmtDur(s-end)}</span>${editor()?`<button class="ib" data-after="${esc(prev.k==="stop"?prev.x.id:prev.seq[prev.seq.length-1].id)}" aria-label="이 사이에 일정 추가">${ic("plus")}</button>`:""}</div></div></li>`;
     if(b.k==="stop"){const x=b.x,g=geo(x.place),ph=(x.photos||[])[0],o=nameOf(x);
-      h+=`<li><button class="row stop${g?"":" nopin"}" data-open="${esc(x.id)}">${tcell(x.time?esc(x.time)+(x.unv?'<span class="unv">미확인</span>':""):"미정",x.time?"":"no")}<div class="c"><div><h3>${esc(o.h)}</h3>${x.meet||o.n?`<p>${x.meet?'<span class="k">집합</span> ':""}${esc(o.n)}</p>`:""}</div>${ph?`<img alt="" src="${esc(blob(ph.id))}">`:""}</div></button></li>`;
+      h+=`<li><button class="row stop${g?"":" nopin"}" data-open="${esc(x.id)}">${tcell(x.time?esc(x.time)+(x.unv?'<span class="unv">미확인</span>':""):"미정",x.time?"":"no")}<div class="c"><div><h3>${esc(o.h)}</h3>${x.meet||o.n?`<p>${x.meet?'<span class="k">집합</span> ':""}${esc(o.n)}</p>`:""}</div>${ph?`<img alt="" src="${esc(blob(ph.id))}">`:""}${ic("next")}</div></button></li>`;
       if(s!=null)end=s}
     else{const S=tripSum(b),on=open.has(b.id),n=b.legs.length;
       h+=`<li><button class="row go dash" data-legs="${esc(b.id)}" aria-expanded="${on}">${tcell(S.dep!=null&&!(prev&&prev.k==="stop"&&mins(prev.x.time)===S.dep)?hm(S.dep):"")}<div class="c"><span class="n">${esc(S.names.join(", ")||b.seq.map(place1).join(", "))}</span><span class="d">${esc(S.dur)}</span>${ic("down")}</div></button><div class="legs"${on?"":" hidden"}>${on?legsHTML(b):""}</div></li>`;
@@ -535,7 +550,7 @@ function legsHTML(b){
   let h="";const node=(x,t)=>x?`<button class="row leg node dash" data-open="${esc(x.id)}">${tcell(t!=null?hm(t):"")}<div class="c">${esc(place1(x))}</div></button>`:"";
   b.legs.forEach((l,i)=>{if(!i)h+=node(l.from,null);
     const wait=i&&l.dep!=null&&b.legs[i-1].arr!=null&&l.dep>b.legs[i-1].arr;
-    h+=`<button class="row leg ride dash" data-open="${esc(l.x.id)}">${tcell(l.dep!=null?hm(l.dep):"")}<div class="c">${ic(legIcon(l.x))}<span><b>${esc(l.x.title||"이동")}</b>${[l.x.dur,l.x.fare].filter(Boolean).map(v=>" · "+esc(v)).join("")}</span></div></button>`+node(l.to,l.arr)});
+    h+=`<button class="row leg ride dash" data-open="${esc(l.x.id)}">${tcell(l.dep!=null?hm(l.dep):"")}<div class="c">${ic(legIcon(l.x))}<span><b>${esc(l.x.title||"이동")}</b>${[l.x.dur,l.x.fare].filter(Boolean).map(v=>" · "+esc(v)).join("")}</span>${ic("next")}</div></button>`+node(l.to,l.arr)});
   return h}
 const put=(id,h)=>{const e=$(id);if(e._h===h&&e.firstChild)return false;e._h=h;e.innerHTML=h;return true};
 const dayText=()=>{const i=DAYS.find(x=>x[0]===day);return `1월 ${i[1]}일 ${WD[i[2]]}`};
@@ -552,8 +567,10 @@ function render(){
   const w=editor(),tb=$("tabs");
   if(!tb.firstChild)tb.innerHTML=`<a href="#prep" class="w"><b>준비</b></a>`+DAYS.map(([k,n,y])=>`<a href="#d${n}" aria-label="1월 ${n}일 ${WD[y]}"><b>${n}</b>${y}</a>`).join("");
   [...tb.children].forEach((t,i)=>i===dayIx(day)?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));
-  $("plus").hidden=!w;if(!drag)placeInd();
   if(det&&!getDoc(det))det=null;
+  $("plus").hidden=!w;$("tabsW").hidden=!!det;$("step").hidden=!det;$("dock").setAttribute("aria-label",det?"이전, 다음 일정":"날짜");
+  if(det){const e=$("step"),k=[...e.children].indexOf(document.activeElement);if(put("step",stepHTML(getDoc(det)))&&k>=0)e.children[k].focus({preventScroll:true})}
+  if(!drag&&!det)placeInd();
   $("list").hidden=!!det;$("det").hidden=!det;put("bar",barHTML());
   if(det)renderDet();else put("list",listHTML());
   Map_.update();Back.sync()}
@@ -565,8 +582,25 @@ const findURL=x=>"https://www.google.com/maps/search/?api=1&query="+encodeURICom
 function ctx(x){const L=listOf(x.day),i=L.findIndex(y=>y.id===x.id);let leg=null;
   if(isMove(x))for(const b of plan(x.day))if(b.k==="trip"){const l=b.legs.find(l=>l.x.id===x.id);if(l)leg=l}
   const g=geo(x.place);let from=null;for(let j=i-1;j>=0;j--){const y=geo(L[j].place);if(y&&g&&km(y,g)>.12){from={x:L[j],g:y};break}}
-  const S=L.filter(y=>!isMove(y)&&!y.via||y.id===x.id),k=S.findIndex(y=>y.id===x.id);
+  const S=DAYS.flatMap(d=>listOf(d[0])).filter(y=>!isMove(y)&&!y.via||y.id===x.id),k=S.findIndex(y=>y.id===x.id);
   return {g,from,leg,prev:S[k-1],next:S[k+1]}}
+// 메모에서 "영업: 17:00~24:00"처럼 적은 줄은 표로, 나머지는 글로
+function memoHTML(t){let h="",k=null;const end=()=>{if(k==="t")h+="</dl>";else if(k==="p")h+="</p>"};
+  String(t||"").split("\n").forEach(l=>{const m=/^([가-힣A-Z0-9 ]{1,8}): +(\S.*)$/.exec(l.trim());
+    if(m){if(k!=="t"){end();h+='<dl class="info">';k="t"}h+=`<div><dt>${esc(m[1])}</dt><dd>${esc(m[2])}</dd></div>`}
+    else if(l.trim()||k==="p"){if(k!=="p"){end();h+='<p class="memo">';k="p"}else h+="\n";h+=esc(l)}});
+  end();return h}
+const picHTML=x=>PIC&&x.pic&&x.pic.f?`<figure class="pic"><img src="${esc(PIC(x.pic.f))}" alt="${esc(x.pic.t||"")}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${x.pic.t?esc(x.pic.t)+" · ":""}<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(x.pic.f)}" target="_blank" rel="noopener">사진 ${esc(x.pic.by)}, ${esc(x.pic.lic)}</a></figcaption></figure>`:"";
+// 앞뒤 이동: 이 곳까지 어떻게 오고, 다음에 무엇을 타는지
+function aroundHTML(x){if(isMove(x))return "";const T=plan(x.day).filter(b=>b.k==="trip"),all=T.flatMap(b=>b.legs);
+  const A=T.find(b=>b.to===x),Z=T.find(b=>b.from===x),a=A?A.legs:all.filter(l=>l.to===x),z=Z?Z.legs:all.filter(l=>l.from===x);
+  const row=l=>`<li><button class="mv" data-open="${esc(l.x.id)}">${ic(legIcon(l.x))}<span><b>${esc(l.x.title||"이동")}</b><small>${esc([[l.dep!=null?hm(l.dep):"",l.from?place1(l.from):""].filter(Boolean).join(" "),[l.arr!=null?hm(l.arr):"",l.to?place1(l.to):""].filter(Boolean).join(" ")].filter(Boolean).join(" → "))}</small></span><em>${[l.x.dur,l.x.fare].filter(Boolean).map(esc).join("<br>")}</em>${ic("next")}</button></li>`;
+  const sec=(t,L)=>L.length?`<section class="sec"><h3><span>${t}</span></h3><ul>${L.map(row).join("")}</ul></section>`:"";
+  return sec("오는 길",a)+sec("다음 이동",z)}
+// 이전·다음은 날짜 독 자리에 고정. 자리가 안 바뀌어서 한곳을 계속 눌러 넘길 수 있음
+function stepHTML(x){const c=ctx(x),b=(y,t,n)=>{const k=y&&y.day!==x.day?(DAYS.find(d=>d[0]===y.day)||[])[1]+"일 ":"";
+    return `<button class="${n}" ${y?`data-open="${esc(y.id)}" data-step`:"disabled"}>${ic(n)}<span><small>${t}${y&&(k||y.time)?" "+esc(k+(y.time||"")).trim():""}</small><b>${y?esc(headS(y)):t==="이전"?"처음이에요":"마지막이에요"}</b></span></button>`};
+  return b(c.prev,"이전","back")+b(c.next,"다음","next")}
 function renderDet(){
   const x=getDoc(det);if(!x)return;const c=ctx(x);let when,sub="",btn="";
   if(isMove(x)){const l=c.leg||{};when=l.dep!=null?hm(l.dep)+(l.arr!=null?" – "+hm(l.arr):""):"시간 미정";
@@ -575,9 +609,8 @@ function renderDet(){
   else{when=x.time||"시간 미정";const n=nameOf(x).n;sub=n?`<p class="pl">${esc(n)}</p>`:"";if(x.addr)sub+=`<p class="pl">${esc(x.addr)}</p>`;
     if(c.g){const f=c.from&&km(c.from.g,c.g)<200?c.from:null;btn=`<a class="btn key" href="${esc(dirURL(f&&f.g,c.g))}" target="_blank" rel="noopener">${f?esc(place1(f.x))+"에서 ":""}길찾기</a><a class="btn" href="${esc(findURL(x))}" target="_blank" rel="noopener">구글 지도</a>`}
     else if(x.place&&!/각자/.test(x.place))btn=`<a class="btn" style="grid-column:1/-1" href="${esc(findURL(x))}" target="_blank" rel="noopener">구글 지도에서 찾기</a>`}
-  const nb=(y,t)=>y?`<button class="${t==="다음"?"nx":""}" data-open="${esc(y.id)}"><small>${t}</small><b>${esc(nameOf(y).h)}</b></button>`:"";
-  put("det",`<p class="when">${esc(when)}${x.unv&&x.time?" 미확인":""}</p><h2>${esc(nameOf(x).h)}</h2>${sub}${btn?`<div class="acts">${btn}</div>`:""}${x.memo?`<p class="memo">${esc(x.memo)}</p>`:""}`
-    +attHTML(x,det,false)+`<p class="dmsg" id="dmsg"></p>`+(c.prev||c.next?`<div class="pn">${nb(c.prev,"이전")}${nb(c.next,"다음")}</div>`:""))}
+  put("det",`<p class="when">${esc(when)}${x.unv&&x.time?" 미확인":""}</p><h2>${esc(nameOf(x).h)}</h2>${sub}${btn?`<div class="acts">${btn}</div>`:""}${picHTML(x)}${memoHTML(x.memo)}`
+    +attHTML(x,det,false)+aroundHTML(x)+`<p class="dmsg" id="dmsg"></p>`)}
 function attHTML(x,path,isTrip){
   const P=esc(path),c=x.checks||[],f=x.files||[],l=x.links||[],p=x.photos||[],w=editor(),del=w&&delMode;let h="";
   const head=(t,n)=>`<h3><span>${t}${n?" "+n:""}</span></h3>`,rm=(a,i,n)=>del?`<button class="ib" data-act="${a}" data-path="${P}" data-i="${i}" aria-label="${esc(n)} 삭제">${ic("x")}</button>`:"";
@@ -594,7 +627,7 @@ let listTop=0;
 const rowOf=id=>[...$("list").querySelectorAll("[data-open]")].find(b=>b.dataset.open===id&&b.matches(".row"));
 const inks=r=>r&&(r.querySelector("h3")||r.querySelector(".c b")||r.querySelector(".c"));
 function openDet(id,o={}){const x=items.find(y=>y.id===id);if(!x)return;
-  const B=$("body"),was=det,src=!was&&o.row?inks(o.row):null,from=src&&src.getBoundingClientRect(),fs=src?parseFloat(getComputedStyle(src).fontSize):0,L=listOf(x.day),ix=i=>L.findIndex(y=>"items/"+y.id===i),dir=was?Math.sign(ix("items/"+id)-ix(was)):0,g=ghost();
+  const B=$("body"),was=det,src=!was&&o.row?inks(o.row):null,from=src&&src.getBoundingClientRect(),fs=src?parseFloat(getComputedStyle(src).fontSize):0,ix=i=>{const y=items.find(y=>"items/"+y.id===i);return y?dayIx(y.day)*1e4+(y.ord??0):0},dir=was?Math.sign(ix("items/"+id)-ix(was)):0,g=ghost();
   if(x.day!==day){day=x.day;putHash()}
   if(!was)listTop=B.scrollTop;det="items/"+id;adding=null;delMode=false;render();B.scrollTop=0;
   if(o.map||Sheet.st==="low"){if(Sheet.st==="low")lowBack=true;Sheet.set("half")}
@@ -901,6 +934,7 @@ document.addEventListener("change",async e=>{const t=e.target;
   if(t.id==="tripmemo"){try{await patch("trip/main",{memo:t.value.trim()});if(!t.value.trim())adding=null}catch(err){dmsg("저장하지 못했어요")}}
   if(t.id==="dtitle"){const v=t.value.trim();if(v===((trip.dayTitles||{})[t.dataset.day]||""))return;try{await patch("trip/main",{dayTitles:{...(trip.dayTitles||{}),[t.dataset.day]:v}})}catch(err){toast("저장하지 못했어요")}}});
 document.addEventListener("keydown",e=>{
+  if(det&&!cur&&/^Arrow(Left|Right)$/.test(e.key)&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||"")){const b=$("step").children[e.key==="ArrowLeft"?0:1];if(b&&!b.disabled){e.preventDefault();b.click()}return}
   if(e.key==="Enter"&&!e.isComposing){if(e.target.id==="dtitle"){e.preventDefault();e.target.blur()}else if(/^(ckin|lkurl|lklab)$/.test(e.target.id)){e.preventDefault();act(e.target.closest(".add").querySelector("[data-act]"))}}
   if(e.key==="Escape"){Back.close()}});
 $("upPh").onchange=e=>upload(e.target,"photos");$("upFi").onchange=e=>upload(e.target,"files");

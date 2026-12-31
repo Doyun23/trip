@@ -60,6 +60,12 @@
    "memo": "진에어 예약 화면에서 확인한 시각.",
    "move": "",
    "ord": 1,
+   "pic": {
+    "by": "AirportTerminalGuy",
+    "f": "ICN_T2_Departure.jpg",
+    "lic": "CC BY 4.0",
+    "t": "2터미널 출국장"
+   },
    "place": "인천국제공항 제2여객터미널",
    "time": "10:30",
    "title": "인천공항 출발",
@@ -88,10 +94,22 @@
    "fare": "",
    "fixed": true,
    "kind": "stop",
+   "links": [
+    {
+     "label": "공항 안내 (후쿠오카현 관광 사이트)",
+     "url": "https://www.crossroadfukuoka.jp/kr/articles/kitakyushu-airport2"
+    }
+   ],
    "meet": false,
-   "memo": "",
+   "memo": "1층: 편의점, 버스표 파는 곳\n2층: 기념품\n3층: 식당가, 전망 데크\n버스: 13:30 전에는 고쿠라역행이 없어요.",
    "move": "",
    "ord": 2,
+   "pic": {
+    "by": "↑PON",
+    "f": "Shin-Kitakyushu_airport_billding1.jpg",
+    "lic": "CC BY-SA 3.0",
+    "t": "기타큐슈 공항"
+   },
    "place": "기타큐슈 공항",
    "time": "12:00",
    "title": "기타큐슈 공항 도착",
@@ -104,8 +122,14 @@
    "fare": "710엔",
    "fixed": false,
    "kind": "move",
+   "links": [
+    {
+     "label": "공항버스 안내 (공항 공식)",
+     "url": "https://www.kitakyu-air.jp/rev-access/rev-bus.html"
+    }
+   ],
    "meet": false,
-   "memo": "13:30 논스톱 (13:35도 있음). 12:00~13:30엔 고쿠라행이 없어요.\n2026.10.25~2027.3.27 시간표 기준.",
+   "memo": "13:30 논스톱 (13:35도 있음). 12:00~13:30엔 고쿠라행이 없어요.\n요금: 내릴 때 내요. 교통카드 돼요. 5천 엔, 1만 엔 지폐는 차에서 못 바꿔요.\n2026.10.25~2027.3.27 시간표 기준.",
    "move": "",
    "ord": 3,
    "place": "",
@@ -139,12 +163,16 @@
    "kind": "stop",
    "links": [
     {
-     "label": "타베로그",
-     "url": "https://tabelog.com/fukuoka/A4004/A400401/40057589/"
+     "label": "사진 173장 (타베로그)",
+     "url": "https://tabelog.com/kr/fukuoka/A4004/A400401/40057589/dtlphotolst/"
+    },
+    {
+     "label": "메뉴와 후기 (타베로그)",
+     "url": "https://tabelog.com/kr/fukuoka/A4004/A400401/40057589/"
     }
    ],
    "meet": false,
-   "memo": "고쿠라역 신칸센 개찰구 정면 비에라 고쿠라 3층.\n7:00~21:00, 카드 돼요. 타베로그 3.34.",
+   "memo": "타베로그: 3.34, 후기 67개\n영업: 7:00~21:00\n위치: 고쿠라역 신칸센 개찰구 정면, 비에라 고쿠라 3층\n예산: 999엔까지\n결제: 카드, 전자머니, QR 돼요.",
    "move": "",
    "ord": 3.7,
    "place": "하카타 카레빵 연구소 비에라 고쿠라점 (3& ・博多カレーパン研究所 VIERRA小倉店)",
@@ -177,10 +205,22 @@
    "fare": "1,550엔",
    "fixed": false,
    "kind": "move",
+   "links": [
+    {
+     "label": "인터넷 예약 안내 (JR규슈, 일본어)",
+     "url": "https://www.jrkyushu.co.jp/railway/netyoyaku/guide/"
+    }
+   ],
    "meet": false,
    "memo": "당일에 사도 돼요.\n인터넷: 규슈넷킷푸 1,550엔(지정석), JR규슈 사이트에서 출발 6분 전까지. 시기에 따라 값이 달라요.\n역: 자유석 2,110엔 (블로그, 2026년 9월). 넷킷푸는 역 창구에서 안 팔아요.\n2026년 10월 시간표 기준, 바뀔 수 있음.",
    "move": "",
    "ord": 4,
+   "pic": {
+    "by": "JKT-c",
+    "f": "Kyushu_Railway_-_Series_883_-_02.JPG",
+    "lic": "CC BY 3.0",
+    "t": "소닉 883계"
+   },
    "place": "",
    "time": "14:40",
    "title": "특급 소닉 32호",
@@ -197,6 +237,12 @@
    "memo": "",
    "move": "",
    "ord": 4.5,
+   "pic": {
+    "by": "そらみみ",
+    "f": "Hakata_Station_20170918.jpg",
+    "lic": "CC BY-SA 4.0",
+    "t": "하카타역"
+   },
    "place": "JR 하카타역",
    "time": "15:28",
    "title": "하카타역 도착",
@@ -230,6 +276,12 @@
    "memo": "숙소 쪽 출구 번호는 확인 안 함. 숙소 안내 메일이 도착 24시간 전에 와요.",
    "move": "",
    "ord": 5.5,
+   "pic": {
+    "by": "そらみみ",
+    "f": "Entrance_No.5_of_Nakasu-Kawabata_Station_in_Hakata_Kawabata-dori_Shopping_Street.jpg",
+    "lic": "CC BY-SA 4.0",
+    "t": "나카스카와바타역 5번 출구"
+   },
    "place": "나카스카와바타역",
    "time": "",
    "title": "나카스카와바타역 도착",
@@ -260,8 +312,14 @@
    "fare": "",
    "fixed": true,
    "kind": "stop",
+   "links": [
+    {
+     "label": "숙소 사진과 시설 (자란, 일본어)",
+     "url": "https://www.jalan.net/yad321177/"
+    }
+   ],
    "meet": false,
-   "memo": "16시부터 · 프런트 없음\n숙박세 1인 1박 200엔, 내는 방법 확인 안 함.",
+   "memo": "체크인: 16:00부터, 프런트 없음\n체크아웃: 11:00까지\n위치: 나카스카와바타역에서 걸어서 5분\n방: 2층 침실에 이불, 최대 8명\n있어요: 세탁기와 세제, 주방, 와이파이, 수건, 칫솔, 샴푸, 드라이어\n없어요: 잠옷, 주차장\n숙박세: 1인 1박 200엔, 내는 방법 확인 안 함.\n전화: 092-287-6494",
    "move": "",
    "ord": 6,
    "place": "무스비 호텔 마치야 나라야마치 2 (ムスビホテル町家 奈良屋町2)",
@@ -278,12 +336,16 @@
    "kind": "stop",
    "links": [
     {
-     "label": "타베로그",
-     "url": "https://tabelog.com/en/fukuoka/A4001/A400102/40071183/"
+     "label": "사진 1,057장 (타베로그)",
+     "url": "https://tabelog.com/kr/fukuoka/A4001/A400102/40071183/dtlphotolst/"
+    },
+    {
+     "label": "메뉴와 후기 (타베로그)",
+     "url": "https://tabelog.com/kr/fukuoka/A4001/A400102/40071183/"
     }
    ],
    "meet": false,
-   "memo": "아직 예약 전.\n술 빼고 1인 4,300엔쯤.",
+   "memo": "아직 예약 전.\n타베로그: 3.53, 후기 234개\n영업: 17:00~24:00, 음식 주문은 23:00까지\n위치: 나카스카와바타역에서 걸어서 6분, New Gaia 빌딩 2층\n메뉴: 모츠나베 1인분 2,068엔, 와규 구이 1,298엔, 고마사바 1,298엔\n예산: 술 빼고 1인 4,300엔쯤, 자릿세 429엔\n결제: 카드, QR 돼요.\n예약: 050-5596-5329, 15분 넘게 늦으면 취소돼요.",
    "move": "",
    "ord": 7,
    "place": "모츠나베 마에다야 니시나카스점",
@@ -335,6 +397,12 @@
    "memo": "",
    "move": "",
    "ord": 1.3,
+   "pic": {
+    "by": "そらみみ",
+    "f": "Entrance_No.5_of_Nakasu-Kawabata_Station_in_Hakata_Kawabata-dori_Shopping_Street.jpg",
+    "lic": "CC BY-SA 4.0",
+    "t": "나카스카와바타역 5번 출구"
+   },
    "place": "나카스카와바타역",
    "time": "",
    "title": "나카스카와바타역",
@@ -368,6 +436,12 @@
    "memo": "",
    "move": "",
    "ord": 1.5,
+   "pic": {
+    "by": "そらみみ",
+    "f": "Hakata_Station_20170918.jpg",
+    "lic": "CC BY-SA 4.0",
+    "t": "하카타역"
+   },
    "place": "JR 하카타역",
    "time": "",
    "title": "하카타역",
@@ -414,6 +488,12 @@
    "fare": "710엔",
    "fixed": false,
    "kind": "move",
+   "links": [
+    {
+     "label": "공항버스 안내 (공항 공식)",
+     "url": "https://www.kitakyu-air.jp/rev-access/rev-bus.html"
+    }
+   ],
    "meet": false,
    "memo": "고쿠라역 버스센터에서 타요 (신칸센구치 아님).\n공항 10:55 도착. 다음 논스톱은 11:50 (12:30 도착).\n2026.10.25~2027.3.27 공항 시간표 기준.",
    "move": "",
@@ -430,10 +510,22 @@
    "fare": "",
    "fixed": true,
    "kind": "stop",
+   "links": [
+    {
+     "label": "공항 안내 (후쿠오카현 관광 사이트)",
+     "url": "https://www.crossroadfukuoka.jp/kr/articles/kitakyushu-airport2"
+    }
+   ],
    "meet": false,
-   "memo": "진에어 예약 화면에서 확인한 시각.",
+   "memo": "진에어 예약 화면에서 확인한 시각.\n1층: 편의점\n2층: 기념품\n3층: 식당가, 전망 데크",
    "move": "",
    "ord": 4,
+   "pic": {
+    "by": "↑PON",
+    "f": "Shin-Kitakyushu_airport_billding1.jpg",
+    "lic": "CC BY-SA 3.0",
+    "t": "기타큐슈 공항"
+   },
    "place": "기타큐슈 공항",
    "time": "13:00",
    "title": "기타큐슈 공항 출발",
