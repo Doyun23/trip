@@ -806,7 +806,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],cv:
   fitArea(jump){const S=this.stops(),A=this.area==="전체"||!this.area?S:S.filter(s=>areaOf(s.g)===this.area);this.fit((A.length?A:S).map(s=>s.g),16,jump)},
   focus(x){if(!this.ok)return;let g=geo(x.place);
     if(isMove(x)){const c=ctx(x).leg,a=c&&c.from&&geo(c.from.place),b=c&&c.to&&geo(c.to.place),q=[a,b].filter(Boolean);if(q.length)this.fit(q,16);this.press(null);return}
-    if(g){this.area=areaOf(g);this.press(this.area);this.fit([g],16.6)}},
+    if(g){this.area=areaOf(g);this.press(this.area);this.fit([g,...(/숙소/.test(x.title||"")?this.cv.map(o=>o.g).filter(q=>km(q,g)<.4):[])],16.6)}},
   press(a){const A=$("areas");A.querySelectorAll("button").forEach(b=>{const on=b.dataset.area===a;b.setAttribute("aria-pressed",on);if(on){const i=A.firstElementChild;i.style.width=b.offsetWidth+"px";i.style.transform=`translateX(${b.offsetLeft}px)`}})},
   place(){this.cv.forEach(o=>{const p=this.m.project([o.g.lo,o.g.la]);o.x=p.x;o.y=p.y;o.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`});this.groups.forEach(o=>{const p=this.m.project([o.g.lo,o.g.la]);o.x=p.x;o.y=p.y;o.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`})},
   layout(moving){
