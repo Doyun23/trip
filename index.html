@@ -611,7 +611,7 @@ function aroundHTML(x){if(isMove(x))return "";const T=plan(x.day).filter(b=>b.k=
   return sec("오는 길",a)+sec("다음 이동",z)}
 // 이전·다음은 날짜 독 자리에 고정. 자리가 안 바뀌어서 한곳을 계속 눌러 넘길 수 있음
 function stepHTML(x){const c=ctx(x),b=(y,t,n)=>{const k=y&&y.day!==x.day?(DAYS.find(d=>d[0]===y.day)||[])[1]+"일 ":"";
-    return `<button class="${n}" ${y?`data-open="${esc(y.id)}" data-step`:"disabled"}>${ic(n)}<span><small>${t}${y&&(k||y.time)?" "+esc(k+(y.time||"")).trim():""}</small><b>${y?esc(/숙소/.test(y.title||"")?y.title:headS(y)):t==="이전"?"처음이에요":"마지막이에요"}</b></span></button>`};
+    return `<button class="${n}" ${y?`data-open="${esc(y.id)}" data-step`:"disabled"}>${ic(n)}<span><small>${t}${y&&(k||y.time)?" "+esc(k+(y.time||"")).trim():""}</small><b>${y?esc(headS(y)):t==="이전"?"처음이에요":"마지막이에요"}</b></span></button>`};
   return b(c.prev,"이전","back")+b(c.next,"다음","next")}
 function renderDet(){
   const x=getDoc(det);if(!x)return;const c=ctx(x);let when,sub="",btn="";
@@ -808,7 +808,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],cv:
     if(isMove(x)){const c=ctx(x).leg,a=c&&c.from&&geo(c.from.place),b=c&&c.to&&geo(c.to.place),q=[a,b].filter(Boolean);if(q.length)this.fit(q,16);this.press(null);return}
     if(g){this.area=areaOf(g);this.press(this.area);this.fit([g,...(/숙소/.test(x.title||"")?this.cv.map(o=>o.g).filter(q=>km(q,g)<.4):[])],16.6)}},
   press(a){const A=$("areas");A.querySelectorAll("button").forEach(b=>{const on=b.dataset.area===a;b.setAttribute("aria-pressed",on);if(on){const i=A.firstElementChild;i.style.width=b.offsetWidth+"px";i.style.transform=`translateX(${b.offsetLeft}px)`}})},
-  place(){this.cv.forEach(o=>{const p=this.m.project([o.g.lo,o.g.la]);o.x=p.x;o.y=p.y;o.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`});this.groups.forEach(o=>{const p=this.m.project([o.g.lo,o.g.la]);o.x=p.x;o.y=p.y;o.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`})},
+  place(){this.cv.forEach(o=>{const p=this.m.project([o.g.lo,o.g.la]);o.px=p.x;o.py=p.y;o.x=p.x+(o.dx||0);o.y=p.y+(o.dy||0);o.el.style.transform=`translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`});this.groups.forEach(o=>{const p=this.m.project([o.g.lo,o.g.la]);o.x=p.x;o.y=p.y;o.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`})},
   layout(moving){
     if(!this.ok)return;this.place();const wide=Sheet.wide(),X0=wide?428:0,W=$("mapw").clientWidth,H=$("mapw").clientHeight,z=this.m.getZoom(),B=(wide?H:Math.min(H,Sheet.top()))-(this.G?30:wide?8:4);
     const on=o=>o.m.some(x=>"items/"+x.id===det);
@@ -821,7 +821,13 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],cv:
     const at=$("attr"),ab=[at.offsetLeft-2,at.offsetTop-1,at.offsetLeft+at.offsetWidth+2,at.offsetTop+at.offsetHeight+1];if(at.offsetWidth){box.push(ab);veil.push(ab)}
     const vis=o=>o.x>X0+2&&o.y>2&&o.x<W-2&&o.y<B-2;
     shown.forEach(o=>{const b=[o.x-9,o.y-9,o.x+9,o.y+9];box.push(o.main?b:[o.x-8,o.y-8,o.x+8,o.y+8]);if(vis(o))veil.push(b)});
-    this.cv.forEach(o=>{const h=z<13||shown.some(s=>Math.hypot(s.x-o.x,s.y-o.y)<16);if(o.el.hidden!==h)o.el.hidden=h;if(!h&&o.x>X0&&o.x<W&&o.y>0&&o.y<B){const nm=z>=14.6;o.el.classList.toggle("nm",nm);box.push(nm?[o.x-28,o.y-11,o.x+28,o.y+27]:[o.x-11,o.y-11,o.x+11,o.y+11])}});
+    // 멀리서 보면 핀에 겹치는 편의점은 조금 비켜서 보여 줌. 확대하면 제자리
+    const cvs=[];this.cv.forEach(o=>{const h=z<13;if(!h){const free=(x,y)=>!shown.some(s=>Math.hypot(s.x-x,s.y-y)<(s.main?23:19))&&!cvs.some(c=>Math.hypot(c.x-x,c.y-y)<25);let d=null;
+        for(const q of [[0,0],[o.dx||0,o.dy||0]])if(!d&&free(o.px+q[0],o.py+q[1]))d=q;
+        const near=shown.reduce((a,s)=>{const k=Math.hypot(s.x-o.px,s.y-o.py);return !a||k<a[0]?[k,s]:a},null),a0=near?Math.atan2(o.py-near[1].y,o.px-near[1].x):0;
+        for(let r=4;!d&&r<=36;r+=4)for(let k=0;!d&&k<16;k++){const a=a0+(k%2?-1:1)*Math.ceil(k/2)*Math.PI/8,q=[Math.cos(a)*r,Math.sin(a)*r];if(free(o.px+q[0],o.py+q[1]))d=q}
+        [o.dx,o.dy]=d||[0,0];o.x=o.px+o.dx;o.y=o.py+o.dy;o.el.style.transform=`translate(${o.x.toFixed(1)}px,${o.y.toFixed(1)}px)`;cvs.push(o)}
+      if(o.el.hidden!==h)o.el.hidden=h;if(!h&&o.x>X0&&o.x<W&&o.y>0&&o.y<B){const nm=z>=14.6;o.el.classList.toggle("nm",nm);box.push(nm?[o.x-28,o.y-11,o.x+28,o.y+27]:[o.x-11,o.y-11,o.x+11,o.y+11])}});
     // 역 이름이 놓일 자리는 되도록 비켜서 이름표를 놓음
     const names=new Set(this.stops().map(s=>place1(s.x))),st=moving||!this.labels?[]:this.labels.features.filter(f=>f.properties.t==="st"&&f.properties.z<=z&&!names.has(f.properties.n)).map(f=>{const p=this.m.project(f.geometry.coordinates),w=f.properties.n.length*6+3;return [p.x-w,p.y-7,p.x+w,p.y+23]}).filter(b=>b[2]>X0&&b[0]<W&&b[3]>0&&b[1]<B),soft=b=>st.some(o=>!(b[2]<=o[0]||b[0]>=o[2]||b[3]<=o[1]||b[1]>=o[3]));
     const set=(e,k,v)=>{const c="_"+k;if(e[c]!==v){e[c]=v;e.style[k]=v}};
