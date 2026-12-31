@@ -1,0 +1,1 @@
+이 줄을 지우고 Firebase 화면의 firebaseConfig 코드를 통째로 붙여 넣기
