@@ -803,7 +803,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],cv:
     if(RM())return;const h=this.hand;this.chk=setTimeout(()=>{if(h!==this.hand)return;const n=m.getCenter(),p=m.project(c.center),q=m.project(n);if(Math.abs(m.getZoom()-c.zoom)>.05||Math.hypot(p.x-q.x,p.y-q.y)>6)m.jumpTo(to)},(jump?1100:this.dur)+260)},
   // 창이 접히거나 펴져 지도가 보이는 넓이가 바뀜: 손대지 않은 지도만 새 넓이에 다시 맞춤
   room(){if(!this.ok)return;if(this.last&&this.hand===this.fitHand)this.fit(...this.last);else this.layout();clearTimeout(this.rt);this.rt=setTimeout(()=>this.layout(),460)},
-  fitArea(jump){const S=this.stops(),A=this.area==="전체"||!this.area?S:S.filter(s=>areaOf(s.g)===this.area);this.fit((A.length?A:S).map(s=>s.g),16,jump)},
+  fitArea(jump){const S=this.stops(),A=this.area==="전체"||!this.area?S:S.filter(s=>areaOf(s.g)===this.area);const L=(A.length?A:S).map(s=>s.g);this.fit(L.some(g=>this.cv.some(o=>km(o.g,g)<.4))?[...L,...this.cv.map(o=>o.g)]:L,16,jump)},
   focus(x){if(!this.ok)return;let g=geo(x.place);
     if(isMove(x)){const c=ctx(x).leg,a=c&&c.from&&geo(c.from.place),b=c&&c.to&&geo(c.to.place),q=[a,b].filter(Boolean);if(q.length)this.fit(q,16);this.press(null);return}
     if(g){this.area=areaOf(g);this.press(this.area);this.fit([g,...(/숙소/.test(x.title||"")?this.cv.map(o=>o.g).filter(q=>km(q,g)<.4):[])],16.6)}},
