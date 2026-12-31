@@ -602,11 +602,11 @@ function render(){
   const w=editor(),tb=$("tabs");
   if(!tb.firstChild)tb.innerHTML=`<a href="#prep" class="w"><b>준비</b></a>`+DAYS.map(([k,n,y])=>`<a href="#d${n}" aria-label="1월 ${n}일 ${WD[y]}"><b>${n}</b>${y}</a>`).join("");
   [...tb.children].forEach((t,i)=>i===dayIx(day)?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));
+  if(wantItem&&loaded){const x=hashItem();wantItem=false;if(x){day=x.day;det="items/"+x.id;[...tb.children].forEach((t,i)=>i===dayIx(day)?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"))}}
   if(det&&!getDoc(det))det=null;
   $("plus").hidden=!w;$("tabsW").hidden=!!det;$("step").hidden=!det;$("dock").setAttribute("aria-label",det?"이전, 다음 일정":"날짜");
   if(det){const e=$("step"),k=[...e.children].indexOf(document.activeElement);if(put("step",stepHTML(getDoc(det)))&&k>=0)e.children[k].focus({preventScroll:true})}
   if(!drag&&!det)placeInd();
-  if(wantItem&&loaded){const x=hashItem();wantItem=false;if(x){day=x.day;det="items/"+x.id;setTimeout(()=>Map_.focus(x),0)}}
   $("list").hidden=!!det;$("det").hidden=!det;put("bar",barHTML());
   if(det)renderDet();else put("list",listHTML());
   Map_.update();Back.sync()}
@@ -801,7 +801,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],cv:
     if(A.dataset.k!==key||A.hidden!==!key){A.dataset.k=key;A.hidden=!key;A.innerHTML=key?`<span class="ind"></span>`+["전체",...names].map(n=>`<button type="button" data-area="${n}">${n}</button>`).join(""):""}
     this.press(this.area);
     if(!this.ok)return;
-    this.setRoute(changed);this.own();this.pins();if(changed)this.fitArea(!this.seen);if(changed&&names.length)this.seen=true},
+    this.setRoute(changed);this.own();this.pins();if(changed){const x=det&&!this.seen&&getDoc(det);if(x)this.focus(x);else this.fitArea(!this.seen)}if(changed&&names.length)this.seen=true},
   pins(){
     const G=[];this.stops().forEach(s=>{const g=G.find(o=>km(o.g,s.g)<.03);if(g)g.m.push(s.x);else G.push({g:s.g,m:[s.x]})});
     const sig=JSON.stringify(G.map(g=>[g.g.la,g.g.lo,g.m.map(x=>[x.id,x.title,x.place,x.time,x.via])]))+curDay();
