@@ -467,6 +467,9 @@ const place1=x=>{const t=x.title||"";if(/숙소|체크인|체크아웃/.test(t))
 const nameOf=x=>{const t=(x.title||"").trim(),pl=pName(x.place).replace(/^JR\s+/,"");if(!pl||isMove(x))return {h:t||"제목 없음",n:""};
   if(t&&nrm(t).includes(nrm(pl)))return {h:t,n:""};if(!t)return {h:pl,n:""};
   return /(도착|출발)$/.test(t)||/각자|(역|공항|정류장)$/.test(pl)?{h:t,n:pl}:{h:pl,n:t}};
+// 두 줄로 꺾인 이름표가 글자 너비에 딱 맞게
+const fitLb=lb=>{lb.style.width="";let w=0;for(const sp of lb.children){const r=document.createRange();if(!r.getClientRects)return;let L=1e9,R=0;const W=document.createTreeWalker(sp,4);while(W.nextNode()){r.selectNodeContents(W.currentNode);for(const q of r.getClientRects()){L=Math.min(L,q.left);R=Math.max(R,q.right)}}w=Math.max(w,R-L)}
+  const c=getComputedStyle(lb),sc=lb.offsetWidth/(lb.getBoundingClientRect().width||1);if(w>0&&isFinite(sc))lb.style.width=Math.ceil(w*sc+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+1)+"px"};
 const headS=x=>{const o=nameOf(x);return o.h===(x.title||"").trim()?o.h:o.h.replace(/(\S\s.*\S|\S{2,})\s+\S+점$/,"$1")}; // 핀에는 지점 이름을 뺌
 const listOf=d=>items.filter(x=>x.day===d).sort(byOrd);
 function plan(d){
@@ -811,7 +814,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],day
       const ar=areaOf(o.g),line=x=>`<span>${x.time&&!x.via&&day!=="prep"?`<i>${esc(x.time)}</i>`:""}${esc(day==="prep"||x.via?place1(x):headS(x))}</span>`;
       const same=mem.length===1;let u=all;if(day==="prep"){const s=new Set();u=all.filter(x=>{const k=place1(x);return s.has(k)?false:s.add(k)})}
       const h0=same||u.length<3?u.slice(0,3).map(line).join(""):z<10.5?`<span>${ar} ${mem.length}곳</span>`:line(u[0])+`<span>외 ${u.length-1}곳</span>`;
-      if(o._h!==h0){o._h=h0;lb.innerHTML=h0;o.d.setAttribute("aria-label",u.map(x=>[x.time,nameOf(x).h,nameOf(x).n].filter(Boolean).join(" ")).join(", "));o.w=lb.offsetWidth;o.h=lb.offsetHeight}
+      if(o._h!==h0){o._h=h0;lb.innerHTML=h0;fitLb(lb);o.d.setAttribute("aria-label",u.map(x=>[x.time,nameOf(x).h,nameOf(x).n].filter(Boolean).join(" ")).join(", "));o.w=lb.offsetWidth;o.h=lb.offsetHeight}
       const {x,y,w,h}=o;let done=null;
       if(vis(o)&&!(performance.now()<o.wait)){const T=[];for(const r of o.main?[13,30,52,78]:[12])T.push([x+r,y-h/2,r],[x-r-w,y-h/2,r],[x-w/2,y-r-h,r],[x-w/2,y+r,r],[x+r*.7,y-r*.7-h,r],[x+r*.7,y+r*.7,r],[x-r*.7-w,y-r*.7-h,r],[x-r*.7-w,y+r*.7,r]);
         // 지금 자리가 아직 괜찮으면 그대로 둬서 이름표가 이리저리 튀지 않게
