@@ -385,14 +385,14 @@ class GMap{
   taps(){const B=this.box,on=(k,f)=>B.addEventListener(k,f,{capture:true,passive:false});let last=null,d=null,end=0,n=new Set();
     const xy=e=>{const r=B.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},skip=e=>e.target.closest&&e.target.closest(".pin button,.cv,.gm-style-iw-c"),eat=e=>{e.stopPropagation();if(e.cancelable)e.preventDefault()};
     on("pointerdown",e=>{if(e.button>0||skip(e)){last=null;return}n.add(e.pointerId);if(n.size>1){last=null;return}
-      const [x,y]=xy(e),t=performance.now();
+      const [x,y]=xy(e),t=e.timeStamp;
       if(last&&last.up&&t-last.t<340&&Math.hypot(last.x-x,last.y-y)<40){last=null;this.stop();d={id:e.pointerId,x,y,z:this.z,wx:WX(this.c.lng),wy:WY(this.c.lat),mv:false};try{B.setPointerCapture(e.pointerId)}catch(_){}eat(e);return}
       last={x,y,t,up:false,id:e.pointerId}});
     on("pointermove",e=>{if(d&&e.pointerId===d.id){const [,y]=xy(e),dy=y-d.y;if(!d.mv&&Math.abs(dy)<5){eat(e);return}d.mv=true;this.at(d,d.z+dy/110);eat(e);return}
       if(last&&e.pointerId===last.id&&!last.up){const [x,y]=xy(e);if(Math.hypot(last.x-x,last.y-y)>10)last=null}});
     const up=e=>{n.delete(e.pointerId);if(d&&e.pointerId===d.id){const q=d;d=null;end=performance.now();eat(e);if(e.type==="pointercancel"||q.mv){this.fire("moveend");return}
         const c=this.around(q,q.z+1);this.easeTo({center:c,zoom:Math.min(20,q.z+1),duration:300,easing:t=>1-(1-t)**3});return}
-      if(last&&e.pointerId===last.id){if(performance.now()-last.t>300)last=null;else{last.up=true;last.t=performance.now();if(!(e.target.closest&&e.target.closest("a,button")))this.fire("tap")}}};
+      if(last&&e.pointerId===last.id){if(e.timeStamp-last.t>450)last=null;else{last.up=true;last.t=e.timeStamp;if(!(e.target.closest&&e.target.closest("a,button")))this.fire("tap")}}};
     on("pointerup",up);on("pointercancel",up);
     // 두 번째 터치는 구글 지도에 넘기지 않음
     for(const k of ["touchstart","touchmove","touchend","mousedown","mousemove","mouseup","click"])on(k,e=>{if((d||performance.now()-end<300)&&!skip(e))eat(e)});
