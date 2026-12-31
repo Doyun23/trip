@@ -174,6 +174,15 @@ li:last-child>.mv{border-bottom:0}.mv span{flex:1}.mv b{display:block;font-weigh
 .pin .lb span{display:block;max-width:190px;white-space:normal;text-wrap:balance}.pin .lb *{pointer-events:none}
 .pin:not(.m) .lb{font-size:12px;font-weight:600;padding:2px 7px 3px;color:var(--sub);border-radius:8px}
 .pin.on .lb{background:color-mix(in srgb,var(--key) 90%,transparent);color:#fff}.pin.on .lb i{color:#fff}
+/* 숙소 근처 편의점: 동그란 일정 핀과 달리 작은 네모, 회색 */
+.cv{position:absolute;left:0;top:0;width:0;height:0;z-index:1}.cv.on{z-index:8}
+.cd{position:absolute;left:-20px;top:-20px;width:40px;height:40px;display:flex;align-items:center;justify-content:center}
+.cd svg{width:22px;height:22px;padding:3.5px;border-radius:6px;background:light-dark(#4b4b52,#e8e8ec);color:light-dark(#fff,#1c1c1f);stroke-width:2.2;box-shadow:0 0 0 1.5px light-dark(#fff,#1c1c1f)}
+.cn{display:none;position:absolute;top:33px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;line-height:1.2;color:var(--ink);text-shadow:0 0 2px light-dark(#fff,#101013),0 0 2px light-dark(#fff,#101013),0 0 3px light-dark(#fff,#101013)}.cv.nm .cn{display:block}.cv.on .cn{display:none}
+.cv.on .cd svg{background:var(--key);color:#fff}
+.cp{position:absolute;left:0;top:0;width:max-content;max-width:220px;padding:10px 14px 4px;border-radius:14px;font-size:14px;line-height:1.4;color:var(--ink);--g:light-dark(#fff,#242427);cursor:auto}
+.cp b{display:block;font-weight:700}.cp p{font-size:13px;color:var(--sub)}
+.cp a{display:flex;align-items:center;gap:4px;min-height:38px;font-size:13px;font-weight:600;color:var(--keyt);text-decoration:none}.cp a svg{width:15px;height:15px}
 .pin .ld{position:absolute;height:1.5px;background:var(--key);transform-origin:0 50%}
 .maplibregl-map{overflow:hidden;position:relative;-webkit-tap-highlight-color:transparent}
 .maplibregl-canvas-container{position:absolute;inset:0}
@@ -416,7 +425,7 @@ const WD={수:"수요일",목:"목요일",금:"금요일",토:"토요일"};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const PIC=f=>"https://commons.wikimedia.org/wiki/Special:FilePath/"+encodeURIComponent(f)+"?width=960"; // 바깥용 페이지에서만 사진 주소를 만듦(클로드 페이지는 외부 사진이 막힘)
-const IC={next:'<path d="M9 6l6 6-6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',down:'<path d="M6 9l6 6 6-6"/>',back:'<path d="M15 6l-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
+const IC={shop:'<path d="M4 10v10h16V10M3 10l2-6h14l2 6zM10 20v-5h4v5"/>',next:'<path d="M9 6l6 6-6 6"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',down:'<path d="M6 9l6 6 6-6"/>',back:'<path d="M15 6l-6 6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',ext:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',
  walk:'<circle cx="13" cy="4.5" r="1.6"/><path d="M9 21l2.5-6 3 2.5V21M11.5 15l1-6 3 2.5 2.5.5M12.5 9L9 10.5 8 14"/>',bus:'<rect x="5" y="4" width="14" height="14" rx="2.5"/><path d="M5 12h14M8 18v2M16 18v2M8.5 15h.01M15.5 15h.01"/>',train:'<rect x="6" y="3.5" width="12" height="13.5" rx="3"/><path d="M6 11h12M9.5 14h.01M14.5 14h.01M9 17l-2 3.5M15 17l2 3.5"/>',air:'<path d="M10.5 13.5L3.5 11l1.5-1.5 6.5.5L16 5.5c1-1 2.7-1.2 3.2-.7s.3 2.200-.7 3.200L14 12.500l.5 6.500L13 20.500z"/>',etc:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
 let noDb=false,items=[],trip={},tripExists=false,db=null,assets=null,canWrite=true,loaded=false;
@@ -602,7 +611,7 @@ function aroundHTML(x){if(isMove(x))return "";const T=plan(x.day).filter(b=>b.k=
   return sec("오는 길",a)+sec("다음 이동",z)}
 // 이전·다음은 날짜 독 자리에 고정. 자리가 안 바뀌어서 한곳을 계속 눌러 넘길 수 있음
 function stepHTML(x){const c=ctx(x),b=(y,t,n)=>{const k=y&&y.day!==x.day?(DAYS.find(d=>d[0]===y.day)||[])[1]+"일 ":"";
-    return `<button class="${n}" ${y?`data-open="${esc(y.id)}" data-step`:"disabled"}>${ic(n)}<span><small>${t}${y&&(k||y.time)?" "+esc(k+(y.time||"")).trim():""}</small><b>${y?esc(headS(y)):t==="이전"?"처음이에요":"마지막이에요"}</b></span></button>`};
+    return `<button class="${n}" ${y?`data-open="${esc(y.id)}" data-step`:"disabled"}>${ic(n)}<span><small>${t}${y&&(k||y.time)?" "+esc(k+(y.time||"")).trim():""}</small><b>${y?esc(/숙소/.test(y.title||"")?y.title:headS(y)):t==="이전"?"처음이에요":"마지막이에요"}</b></span></button>`};
   return b(c.prev,"이전","back")+b(c.next,"다음","next")}
 function renderDet(){
   const x=getDoc(det);if(!x)return;const c=ctx(x);let when,sub="",btn="";
@@ -685,7 +694,7 @@ $("body").addEventListener("focusin",e=>{if(!Sheet.wide()&&Sheet.st!=="full"&&e.
 $("body").addEventListener("focusout",()=>setTimeout(()=>{const a=document.activeElement;if(Sheet.auto&&!(a&&$("body").contains(a)&&a.matches("input:not([type=checkbox]),textarea")))Sheet.set(Sheet.from)},180));
 
 /* ── 지도 ── */
-const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],dayKey:"",sig:"",
+const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],cv:[],dayKey:"",sig:"",
   theme(){const t=document.documentElement.dataset.theme;return t==="dark"||t!=="light"&&matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"},
   files:{},
   load(n){return this.files[n]||(this.files[n]=(async()=>{const r=await fetch("map/"+n+".json");if(!r.ok)throw new Error(n);const j=await r.json(),q=atob(j.d),b=new Uint8Array(q.length);for(let i=0;i<q.length;i++)b[i]=q.charCodeAt(i);
@@ -743,7 +752,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],day
         F.push({type:"Feature",properties:{k},geometry:{type:"LineString",coordinates:c||[[a.lo,a.la],[g.lo,g.la]]}})}
       a=g;mv=[]});
     return {type:"FeatureCollection",features:F}},
-  setRoute(draw){ // 날짜가 바뀌면 동선이 출발부터 도착까지 이어서 그려짐
+  setRoute(draw){this.pop(null); // 날짜가 바뀌면 동선이 출발부터 도착까지 이어서 그려짐
     const s=this.m.getSource("route");if(!s)return;const R=this.route(),key=JSON.stringify(R);if(!draw&&key===this.rkey&&this.rsrc===s)return;this.rkey=key;this.rsrc=s;cancelAnimationFrame(this.rraf);
     if(draw&&R.features.length)this.drew=true;if(!draw||RM()||!R.features.length){s.setData(R);return}
     const seg=(p,q)=>Math.hypot((q[0]-p[0])*.832,q[1]-p[1]),F=R.features.map(f=>{const c=f.geometry.coordinates,l=[0];for(let i=1;i<c.length;i++)l.push(l[i-1]+seg(c[i-1],c[i]));return {f,c,l,n:l[l.length-1]}});
@@ -775,8 +784,15 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],day
       this.groups=G.map(g=>{const el=document.createElement("div");el.innerHTML='<div class="ld"></div><button type="button" class="d"></button><button type="button" class="lb gl off"></button>';const [ld,d,lb]=el.children;$("pins").append(el);
         const o={...g,el,ld,d,lb,main:g.m.some(x=>!x.via)};d.onclick=lb.onclick=()=>this.tap(o);return o});
       this.groups.forEach((o,i)=>{an(o.d,[{opacity:0,transform:"scale(.3)"},{opacity:1,transform:"none"}],{delay:160+i*55,duration:380});an(o.ld,[{opacity:0},{opacity:.0}],{delay:0,duration:300+i*55});o.wait=performance.now()+(RM()?0:260+i*55)})}
-    this.layout()},
-  tap(o){const m=o.members||[o];if(m.length>1){this.fit(m.map(q=>q.g),17.5);return}
+    this.near();this.layout()},
+  // 숙소 근처 편의점(trip.nearby): 일정이 아니라서 동선·이전·다음·목록에는 없고 지도에만 작게
+  near(){const N=curDay()==="prep"?[]:(trip.nearby||[]).filter(n=>isFinite(n.lat)&&isFinite(n.lng)),k=JSON.stringify(N);if(k===this.cvk&&this.cv.every(o=>o.el.isConnected))return;
+    this.cvk=k;this.cv.forEach(o=>o.el.remove());this.cv=N.map(n=>{const el=document.createElement("div");el.className="cv";const u="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n.q||n.lat+","+n.lng);
+      el.innerHTML=`<button type="button" class="cd" aria-expanded="false" aria-label="${esc(n.name)}">${ic("shop")}<span class="cn">${esc(String(n.name).split(" ")[0])}</span></button><div class="cp gl" hidden><b>${esc(n.name)}</b>${[n.hours,n.walk].filter(Boolean).map(v=>`<p>${esc(v)}</p>`).join("")}<a href="${/^https:\/\//.test(n.url||"")?esc(n.url):u}" target="_blank" rel="noopener">구글 지도 ${ic("ext")}</a></div>`;
+      $("pins").append(el);const o={g:{la:+n.lat,lo:+n.lng},el,b:el.firstChild,p:el.lastChild};o.b.onclick=()=>this.pop(o.p.hidden?o:null);return o})},
+  pop(o){this.cv.forEach(c=>{const on=c===o;if(c.p.hidden===on||on){c.p.hidden=!on;c.b.setAttribute("aria-expanded",on);c.el.classList.toggle("on",on)}});if(!o)return;
+    const W=$("mapw").clientWidth,X0=Sheet.wide()?428:0,w=o.p.offsetWidth,h=o.p.offsetHeight,x=Math.max(X0+8,Math.min(W-8-w,o.x-w/2))-o.x,y=o.y-h-18>64?-h-16:16;o.p.style.transform=`translate(${x.toFixed(1)}px,${y}px)`;an(o.p,[{opacity:0},{opacity:1}],{duration:180})},
+  tap(o){this.pop(null);const m=o.members||[o];if(m.length>1){this.fit(m.map(q=>q.g),17.5);return}
     const x=o.m.find(y=>"items/"+y.id===det)?o.m[(o.m.findIndex(y=>"items/"+y.id===det)+1)%o.m.length]:o.m.find(y=>!y.via)||o.m[0];openDet(x.id,{map:true})},
   pad(){const H=$("mapw").clientHeight,w=Sheet.wide();return w?{top:76,bottom:56,left:444,right:92}:{top:84,bottom:Math.min(H-Sheet.top()+34,H-150),left:44,right:72}},
   // 목적지를 먼저 계산해 움직이고, 도중에 끊겨 못 갔으면 제자리로 맞춤 (손으로 만진 뒤에는 건드리지 않음)
@@ -792,7 +808,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],day
     if(isMove(x)){const c=ctx(x).leg,a=c&&c.from&&geo(c.from.place),b=c&&c.to&&geo(c.to.place),q=[a,b].filter(Boolean);if(q.length)this.fit(q,16);this.press(null);return}
     if(g){this.area=areaOf(g);this.press(this.area);this.fit([g],16.6)}},
   press(a){const A=$("areas");A.querySelectorAll("button").forEach(b=>{const on=b.dataset.area===a;b.setAttribute("aria-pressed",on);if(on){const i=A.firstElementChild;i.style.width=b.offsetWidth+"px";i.style.transform=`translateX(${b.offsetLeft}px)`}})},
-  place(){this.groups.forEach(o=>{const p=this.m.project([o.g.lo,o.g.la]);o.x=p.x;o.y=p.y;o.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`})},
+  place(){this.cv.forEach(o=>{const p=this.m.project([o.g.lo,o.g.la]);o.x=p.x;o.y=p.y;o.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`});this.groups.forEach(o=>{const p=this.m.project([o.g.lo,o.g.la]);o.x=p.x;o.y=p.y;o.el.style.transform=`translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`})},
   layout(moving){
     if(!this.ok)return;this.place();const wide=Sheet.wide(),X0=wide?428:0,W=$("mapw").clientWidth,H=$("mapw").clientHeight,z=this.m.getZoom(),B=(wide?H:Math.min(H,Sheet.top()))-(this.G?30:wide?8:4);
     const on=o=>o.m.some(x=>"items/"+x.id===det);
@@ -805,6 +821,7 @@ const Map_={m:null,ok:false,hand:0,held:false,late:false,area:null,groups:[],day
     const at=$("attr"),ab=[at.offsetLeft-2,at.offsetTop-1,at.offsetLeft+at.offsetWidth+2,at.offsetTop+at.offsetHeight+1];if(at.offsetWidth){box.push(ab);veil.push(ab)}
     const vis=o=>o.x>X0+2&&o.y>2&&o.x<W-2&&o.y<B-2;
     shown.forEach(o=>{const b=[o.x-9,o.y-9,o.x+9,o.y+9];box.push(o.main?b:[o.x-8,o.y-8,o.x+8,o.y+8]);if(vis(o))veil.push(b)});
+    this.cv.forEach(o=>{const h=z<13||shown.some(s=>Math.hypot(s.x-o.x,s.y-o.y)<16);if(o.el.hidden!==h)o.el.hidden=h;if(!h&&o.x>X0&&o.x<W&&o.y>0&&o.y<B){const nm=z>=14.6;o.el.classList.toggle("nm",nm);box.push(nm?[o.x-28,o.y-11,o.x+28,o.y+27]:[o.x-11,o.y-11,o.x+11,o.y+11])}});
     // 역 이름이 놓일 자리는 되도록 비켜서 이름표를 놓음
     const names=new Set(this.stops().map(s=>place1(s.x))),st=moving||!this.labels?[]:this.labels.features.filter(f=>f.properties.t==="st"&&f.properties.z<=z&&!names.has(f.properties.n)).map(f=>{const p=this.m.project(f.geometry.coordinates),w=f.properties.n.length*6+3;return [p.x-w,p.y-7,p.x+w,p.y+23]}).filter(b=>b[2]>X0&&b[0]<W&&b[3]>0&&b[1]<B),soft=b=>st.some(o=>!(b[2]<=o[0]||b[0]>=o[2]||b[3]<=o[1]||b[1]>=o[3]));
     const set=(e,k,v)=>{const c="_"+k;if(e[c]!==v){e[c]=v;e.style[k]=v}};
