@@ -559,7 +559,7 @@ const nameOf=x=>{const t=(x.title||"").trim(),pl=pName(x.place).replace(/^JR\s+/
   if(t&&nrm(t).includes(nrm(pl)))return {h:t,n:""};if(!t)return {h:pl,n:""};
   return /(도착|출발)$/.test(t)||/각자|(역|공항|정류장)$/.test(pl)?{h:t,n:pl}:{h:pl,n:t}};
 // 두 줄로 꺾인 이름표가 글자 너비에 딱 맞게
-const fitLb=lb=>{lb.style.width="";let w=0;for(const sp of lb.children){const r=document.createRange();if(!r.getClientRects)return;let L=1e9,R=0;const W=document.createTreeWalker(sp,4);while(W.nextNode()){r.selectNodeContents(W.currentNode);for(const q of r.getClientRects()){L=Math.min(L,q.left);R=Math.max(R,q.right)}}w=Math.max(w,R-L)}
+const fitLb=lb=>{lb.style.width="";let w=0;for(const sp of lb.children){const r=document.createRange();if(!r.getClientRects)return;let L=1e9,R=-1e9;const W=document.createTreeWalker(sp,4);while(W.nextNode()){r.selectNodeContents(W.currentNode);for(const q of r.getClientRects()){L=Math.min(L,q.left);R=Math.max(R,q.right)}}w=Math.max(w,R-L)}
   const c=getComputedStyle(lb),sc=lb.offsetWidth/(lb.getBoundingClientRect().width||1);if(w>0&&isFinite(sc))lb.style.width=Math.ceil(w*sc+parseFloat(c.paddingLeft)+parseFloat(c.paddingRight)+1)+"px"};
 const headS=x=>{const o=nameOf(x);return o.h===(x.title||"").trim()?o.h:o.h.replace(/(\S\s.*\S|\S{2,})\s+\S+점$/,"$1")}; // 핀에는 지점 이름을 뺌
 const listOf=d=>items.filter(x=>x.day===d).sort(byOrd);
