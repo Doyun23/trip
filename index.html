@@ -602,7 +602,7 @@ function render(){
   const w=editor(),tb=$("tabs");
   if(!tb.firstChild)tb.innerHTML=`<a href="#prep" class="w"><b>준비</b></a>`+DAYS.map(([k,n,y])=>`<a href="#d${n}" aria-label="1월 ${n}일 ${WD[y]}"><b>${n}</b>${y}</a>`).join("");
   [...tb.children].forEach((t,i)=>i===dayIx(day)?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"));
-  if(wantItem&&loaded){const x=hashItem();wantItem=false;if(x){day=x.day;det="items/"+x.id;[...tb.children].forEach((t,i)=>i===dayIx(day)?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"))}}
+  if(wantItem&&loaded){const x=hashItem();wantItem=false;if(x){day=x.day;det="items/"+x.id;putHash();[...tb.children].forEach((t,i)=>i===dayIx(day)?t.setAttribute("aria-current","page"):t.removeAttribute("aria-current"))}}
   if(det&&!getDoc(det))det=null;
   $("plus").hidden=!w;$("tabsW").hidden=!!det;$("step").hidden=!det;$("dock").setAttribute("aria-label",det?"이전, 다음 일정":"날짜");
   if(det){const e=$("step"),k=[...e.children].indexOf(document.activeElement);if(put("step",stepHTML(getDoc(det)))&&k>=0)e.children[k].focus({preventScroll:true})}
@@ -1017,7 +1017,7 @@ const setDay2=d=>{if(d!==day)setDay(d)};
  addEventListener("pointerup",end);addEventListener("pointercancel",end);
  w.addEventListener("click",e=>{if(w.dataset.j){e.preventDefault();e.stopPropagation()}},true);
  w.addEventListener("dragstart",e=>e.preventDefault())}
-addEventListener("hashchange",()=>{const x=hashItem();if(x){openDet(x.id,{map:true});return}const d=hashDay();if(d&&d!==day)setDay(d)});
+addEventListener("hashchange",()=>{const x=hashItem();if(x){day=x.day;putHash();openDet(x.id,{map:true});return}const d=hashDay();if(d&&d!==day)setDay(d)});
 {const ro=new ResizeObserver(()=>{Sheet.put(Sheet.rest(Sheet.st));Sheet.edge();$("sheet").classList.toggle("low",Sheet.st==="low"&&!Sheet.wide());placeInd();if(Map_.area)Map_.press(Map_.area);if(Map_.m){Map_.m.resize();Map_.layout()}});ro.observe($("app"))}
 Sheet.put(Sheet.rest("half"));render();Map_.start();
 
