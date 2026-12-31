@@ -250,45 +250,18 @@ input[type=checkbox]:checked{background-color:var(--key);border-color:var(--key)
 .G .lift{transform:translateY(calc(var(--lift,0px) * -1))!important;transition:transform .4s var(--ease)}
 .src{margin-top:28px;font-size:12px;color:var(--sub)}
 @media(min-width:820px){.G .lift.lg{transform:translateX(428px)!important}}
-/* 평평하게: 그림자·흐림·빛 테두리 없음. 판은 불투명, 구분은 1px 선, 고른 것은 빨간 선 하나 */
-:root{--bg:light-dark(#fff,#151517);--g:var(--bg);--gs:var(--bg);--bf:none;--bfs:none;--sh:transparent;--hi:transparent;--lo:transparent;--mi:transparent;
---edge:light-dark(rgba(20,20,26,.18),rgba(255,255,255,.18));--line:light-dark(rgba(20,20,26,.13),rgba(255,255,255,.14));--rail:light-dark(rgba(20,20,26,.26),rgba(255,255,255,.28))}
-.gl{box-shadow:0 0 0 1px var(--edge)}
+/* 원래 모양 그대로, 볼록해 보이던 것만 뺌: 빛 테두리·안쪽 하이라이트·넓게 번지는 그림자·뒤 색 번짐 */
+:root{--g:light-dark(rgba(255,255,255,.84),rgba(32,32,35,.8));--gs:light-dark(rgba(255,255,255,.9),rgba(24,24,27,.88));--lens:light-dark(rgba(20,20,26,.09),rgba(255,255,255,.15));
+--bf:blur(24px);--bfs:blur(14px);--hi:transparent;--lo:transparent;--mi:transparent;
+--edge:light-dark(rgba(20,20,26,.12),rgba(255,255,255,.14));
+--up:0 0 0 .5px var(--edge),0 2px 10px light-dark(rgba(0,0,0,.1),rgba(0,0,0,.35))}
+.gl,.sheet,.pan{box-shadow:var(--up)}
 .gl::before,.btn::before,.plus::before{display:none}
-.sheet{border-radius:14px 14px 0 0;box-shadow:0 0 0 1px var(--edge)}
-.grab::after{height:4px;width:36px;margin-left:-18px;border-radius:2px}
-.sheet.drag .grab::after{width:36px;margin-left:-18px}
-.body{padding-bottom:calc(var(--cut) + 88px + var(--safe));-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 8px);mask-image:linear-gradient(to bottom,transparent 0,#000 8px)}
-.plan .row{border-radius:4px}
-.stop img{border-radius:4px}.phs img{border-radius:6px}.phs .ib{border-radius:6px}
-.btn{border-radius:8px;background:none;box-shadow:inset 0 0 0 1px var(--rail)}
-.btn.key{background:var(--key);box-shadow:none}
-.btn:active{transform:none;opacity:.6}
-input[type=checkbox]{border-radius:4px}
-.ind{border-radius:0!important;background:var(--keyt);box-shadow:none}
-.areas{padding:0;border-radius:8px;overflow:hidden}
-.areas button{min-height:44px;border-radius:0}
-.areas button[aria-pressed=true]{font-weight:700}
-.areas .ind{top:auto;bottom:0;height:2px}
-.zoom{border-radius:8px}
-.pin .d::after{box-shadow:0 0 0 1px rgba(0,0,0,.22)}
-.pin .lb{border-radius:5px;--g:var(--bg);--bfs:none}
-.pin:not(.m) .lb{border-radius:4px}
-.pin.on .lb{background:var(--key);box-shadow:none}
-.dock{left:0;bottom:0;width:100%;transform:none;padding:0 8px var(--safe);border-radius:0}
-.tabs a{min-height:60px;border-radius:0}
-.tabs a[aria-current] b{font-weight:800}
-.dock .ind{top:-1px;height:2px}
-.pan{border-radius:14px 14px 0 0;box-shadow:0 0 0 1px var(--edge)}
-#toast{border-radius:8px;--g:var(--ink);color:var(--bg);box-shadow:none}
-@media(min-width:820px){
- .sheet{left:0;top:0;width:412px;height:100%;border-radius:0;box-shadow:1px 0 0 var(--edge)}
- .dock{left:0;width:412px;bottom:0;padding:0 16px;box-shadow:0 -1px 0 var(--edge)}
- .areas{left:428px}
- .G .lift.lg{transform:translateX(416px)!important}
- .pan{border-radius:14px}
-}
+.ind{box-shadow:none}
+.pin .d::after{box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.pin .lb{--g:light-dark(rgba(255,255,255,.92),rgba(32,32,35,.9));--bfs:none;box-shadow:0 0 0 .5px var(--edge),0 1px 3px rgba(0,0,0,.14)}
 .li:last-child{border-bottom:0}
+@media(min-width:820px){.sheet{box-shadow:var(--up)}.dock{box-shadow:0 0 0 .5px var(--edge);--g:light-dark(#fff,#242427)}}
 
 </style>
 </head>
@@ -644,7 +617,7 @@ const Sheet={st:"half",base:"half",from:"half",auto:false,y:null,raf:0,wide:()=>
   rest(s){return this.wide()||s==="full"?0:s==="low"?this.low():this.mid()},
   top(){return this.rest(this.base)}, // 지도가 보이는 아래 끝. 전체 화면일 때는 돌아갈 자리 기준
   edge(){$("map").style.setProperty("--lift",(this.wide()?0:Math.round(this.H()-this.top()))+"px");$("attr").style.bottom=this.wide()?"":Math.round(this.H()-this.top()+8)+"px"},
-  put(y){this.y=y;const s=$("sheet"),r=this.wide()?0:Math.min(14,y*.6);s.style.transform=this.wide()?"":`translate3d(0,${y.toFixed(1)}px,0)`;s.style.borderTopLeftRadius=s.style.borderTopRightRadius=r.toFixed(1)+"px";$("body").style.setProperty("--cut",y.toFixed(1)+"px")},
+  put(y){this.y=y;const s=$("sheet"),r=this.wide()?26:Math.min(26,y*.6);s.style.transform=this.wide()?"":`translate3d(0,${y.toFixed(1)}px,0)`;s.style.borderTopLeftRadius=s.style.borderTopRightRadius=r.toFixed(1)+"px";$("body").style.setProperty("--cut",y.toFixed(1)+"px")},
   set(st,v=0,auto=false){if(auto)this.from=this.st;this.st=st;this.auto=auto&&st==="full";const g=$("grab");g.setAttribute("aria-expanded",st!=="low");g.setAttribute("aria-label",st==="full"?"일정 창 내리기":st==="low"?"일정 창 올리기":"일정 전체 화면");
     $("sheet").classList.toggle("low",st==="low"&&!this.wide());if(st!=="full"&&this.base!==st){this.base=st;this.edge();Map_.room()}
     const to=this.rest(st),A=(this.y??to)-to;cancelAnimationFrame(this.raf);Back.sync();
